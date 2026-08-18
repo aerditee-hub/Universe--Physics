@@ -538,8 +538,8 @@
     const EDGE_START_IMAGE = "https://i.postimg.cc/SxL5kf1d/Screenshot-2026-08-06-124524-upscayl-4x-upscayl-standard-4x.png";
 
     const USER_FOLDERS = [
-        { name: "The Universe", icon: "📁", videos: [{ title: "Super Symmetry", src: "Supersymmetry_Mystery.mp4" }] },
-        { name: "Particles/Forces", icon: "📂", videos: [{ title: "Dark Matter", src: "Dark_Matter_Detective_Story.mp4" }] },
+        { name: "The Universe", icon: "📁", videos: [{ title: "Super Symmetry", src: "Supersymmetry_Mystery.mp4" },{ title: "Chronology of the Universe", src: "Chronology_of_the_Universe.mp4" },{ title: "The Extra Dimensions", src: "Extra_Dimensions.mp4" },{ title: "The Cosmic Rain", src: "Invisible_Cosmic_Rain.mp4" },{ title: "Micro Black Holes", src: "Micro_Black_Holes.mp4" },{ title: "The Unified Field Theory", src: "Unified_Field_Theory.mp4" }] },
+        { name: "Particles/Forces", icon: "📂", videos: [{ title: "Dark Matter", src: "Dark_Matter_Detective_Story.mp4" },{ title: "What is beneat Quarks?", src: "What_Lies_Beneath_Quarks_.mp4" },{ title: "Quarks, Gluons and Plasma", src: "Quark-Gluon_Plasma.mp4" },{ title: "Gravitons", src: "Hunting_the_Graviton.mp4" }] },
     ];
 
     /* =========================================================
@@ -899,7 +899,14 @@
         for (let d = 1; d <= dim; d++) grid.innerHTML += `<div style="width:28px; height:28px; display:flex; align-items:center; justify-content:center; margin:auto; ${d === n.getDate() ? 'background:#ff3b30; color:#fff; border-radius:50%;' : ''}">${d}</div>`;
     } renderCalendar();
 
-    function openSplitView(name, url) { const s = document.getElementById('split-lectures'); s.classList.remove('hidden'); s.innerHTML = `<div class="split-video-pane"><button class="split-back-btn" onclick="document.getElementById('split-lectures').classList.add('hidden')">&larr; Done</button><div class="split-video-title">${name}</div><video id="fullscreen-video" src="${url}" controls autoplay></video></div><div class="split-ai-pane"><iframe src="https://dep-ai-ten.vercel.app/" sandbox="allow-scripts allow-same-origin"></iframe></div>`; document.getElementById('fullscreen-video').volume = globalVolume; }
+    function closeSplitView() {
+        const s = document.getElementById('split-lectures');
+        const vid = document.getElementById('fullscreen-video');
+        if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
+        s.classList.add('hidden');
+        s.innerHTML = '';
+    }
+    function openSplitView(name, url) { const s = document.getElementById('split-lectures'); s.classList.remove('hidden'); s.innerHTML = `<div class="split-video-pane"><button class="split-back-btn" onclick="closeSplitView()">&larr; Done</button><div class="split-video-title">${name}</div><video id="fullscreen-video" src="${url}" controls autoplay></video></div><div class="split-ai-pane"><iframe src="https://dep-ai-ten.vercel.app/" sandbox="allow-scripts allow-same-origin"></iframe></div>`; document.getElementById('fullscreen-video').volume = globalVolume; }
 
     function updateClock() {
         const n = new Date(); let h = n.getHours(), m = n.getMinutes();
